@@ -12,7 +12,9 @@ module sgm51652_multi #(
     parameter integer CONVST_LOW_CLKS    = 5,
     parameter integer RESET_CLKS         = 10,
     parameter integer CS_SETUP_CLKS      = 3,
-    parameter integer CS_GAP_CLKS        = 4
+    parameter integer CS_GAP_CLKS        = 4,
+    parameter integer MIN_CONV_CLKS      = 80,  // tCONV 最小 800ns @100MHz，OS=0
+    parameter integer READ_GUARD_CLKS    = 5    // t8 最小 50ns @100MHz
 )(
     input  wire                      i_clk,
     input  wire                      i_rst_n,
@@ -44,7 +46,9 @@ module sgm51652_multi #(
                 .CONVST_LOW_CLKS    (CONVST_LOW_CLKS),
                 .RESET_CLKS         (RESET_CLKS),
                 .CS_SETUP_CLKS      (CS_SETUP_CLKS),
-                .CS_GAP_CLKS        (CS_GAP_CLKS)
+                .CS_GAP_CLKS        (CS_GAP_CLKS),
+                .MIN_CONV_CLKS      (MIN_CONV_CLKS),
+                .READ_GUARD_CLKS    (READ_GUARD_CLKS)
             ) u_sgm51652_driver (
                 .i_clk        (i_clk),
                 .i_rst_n      (i_rst_n),
